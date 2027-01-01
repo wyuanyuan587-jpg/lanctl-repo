@@ -1,0 +1,12 @@
+{
+  "version": "v2.7.0",
+  "versionCode": 24,
+  "zipUrl": "https://github.com/wyuanyuan587-jpg/lanctl-repo/releases/download/v2.7.0/lanctl-v2.7.0.zip",
+  "guardUrl": "https://github.com/wyuanyuan587-jpg/lanctl-repo/releases/download/v2.7.0/lanctl-guard-v2.7.0.apk",
+  "guardVersion": "v2.7.0",
+  "guardVersionCode": 24,
+  "zipSha256": "5ed9cb1041e2f72a373d43beaca33715a28174223ef0dc63b8c31f1901ff2ca7",
+  "guardSha256": "5a480f7ca8c06065773fb64b8b06350a1aef8f844d75f4efd4d07331aabb6223",
+  "changelog": "https://raw.githubusercontent.com/wyuanyuan587-jpg/lanctl-repo/main/CHANGELOG.md",
+  "website": "https://github.com/wyuanyuan587-jpg/lanctl-repo"
+}
