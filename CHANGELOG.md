@@ -1,5 +1,16 @@
 # LANCTL 更新日志
 
+## v2.9.0
+
+- **充电速度与电池健康详细信息（守护 App + 网页）**：新增「是否正在充电」「当前充电电流（充电为正/放电为负，mA）」「充电速度 W（实时电流 × 电压）」「充电类型」「电压」「温度」「健康度」「循环次数」「满电/设计容量」「电池材料」。守护 App 新增 Material 3 电池卡片并每 3 秒刷新；网页设置页电池卡片同步增强；`battery.cgi` 统一输出充电字段，`status.cgi` 增加 `charging_active` / `charge_current` / `charge_power_w` / `charge_speed_w`。
+- **update.json 强制验签**：新增 `sigAlg=ecdsa-p256-sha256` 与 `signature`（r||s 64 字节 Base64）；`UpdateChecker` 与 `repo_update.cgi` 验签失败直接拒绝，内置源、镜像与自定义源全部适用；`publish-release.sh` 自动调用 `sign_update.py` 签名。
+- **模块 zip 强制验签**：zip 根目录写入 `lanctl-update.manifest`（版本 + 所有文件 SHA-256）与 `lanctl-update.sig`；`customize.sh` 刷入前用内置 `bin/lanctl-verify-<arch>` 验 ECDSA P-256 签名并逐文件核对 SHA-256，版本必须与 `module.prop` 一致，失败立即中止安装。签名清单不放 `META-INF/`（安装器会排除该目录）。
+- **.lcp 补丁强制验签**：`PatchCodec` 拒绝未签名/签名错误补丁；`tools/mkpatch.py` 自动签名；补丁 canonical 覆盖版本、类型、文件路径/权限/SHA-256 或 APK SHA-256。
+- **守护 APK 更新固定证书**：`UpdMgr` 对 `.lcp` APK 和 Beta 直传 APK 校验证书 SHA-256（`32b6f3bc...daa33`）与包名 `com.lanctl.guard`，`pm install` 再二次校验。
+- **签名密钥**：ECDSA P-256（SHA-256）一把密钥覆盖全部更新链路；私钥仅保存在构建方 `lanctl-secrets/update-signing.key`（600，不打进模块），公钥在 `keys/update-public.pem` 并硬编码进 App 与 native 验签器。
+- **版本与产物**：主模块 / 守护 APK 统一 **v2.9.0 / versionCode 26**，沿用固定 APK 签名，可直接覆盖 v2.8.0；模块 zip 内置 v2.9.0 APK。
+- **保留 v2.8.0 全部功能**：Material 3 守护 App、真正 HTTPS 更新检测与自定义更新源、网页/App 更新通知与下载、自动救砖、自动保护、SSE 实时危险订阅、紧急通信优先、论坛、节日日历、跨年彩蛋、性能释放不改温控、温控接口永久禁用仅预留、真实全量应用列表与图标搜索。
+
 ## v2.8.0
 
 - **更新接口真正拉取**：`repo_update.cgi` 实际通过 HTTPS 拉取 `update.json`，对比 `versionCode` 判断是否有新版本；返回来源、源地址、当前/最新版本、zip/APK 下载链接、SHA-256、缓存是否离线等字段；缓存按更新源隔离，`force=1` 强制刷新。
