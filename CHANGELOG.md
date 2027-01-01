@@ -1,5 +1,16 @@
 # LANCTL 更新日志
 
+## v2.8.0
+
+- **更新接口真正拉取**：`repo_update.cgi` 实际通过 HTTPS 拉取 `update.json`，对比 `versionCode` 判断是否有新版本；返回来源、源地址、当前/最新版本、zip/APK 下载链接、SHA-256、缓存是否离线等字段；缓存按更新源隔离，`force=1` 强制刷新。
+- **自定义更新源**：网页「拓展 → 模块仓库更新检测」和守护 App 都可填写自定义 HTTPS `update.json` 地址；只允许 HTTPS 443 端口、公网域名，拒绝 localhost / 内网 / IP 字面量 / 用户名密码 / local 后缀，防 SSRF；自定义源保存到 `/data/adb/lanctl/custom_update_url`（权限 600），App 与网页共用，可一键恢复默认。
+- **网页端更新通知**：检测到新版本时页面显示更新卡片，并可点「开启更新通知」用浏览器 Notification API 弹出系统通知（同版本去重；点击通知回到更新卡片）。
+- **守护 APK 改为官方 Material Design 3**：改用 Gradle + `com.google.android.material:material:1.12.0` + `Theme.Material3.DayNight.NoActionBar`，使用官方 `MaterialToolbar` / `MaterialCardView` / `MaterialButton` / `TextInputLayout` / `Snackbar` / `MaterialAlertDialogBuilder`；启用 `DynamicColors` 动态取色；按钮使用组件自带 Material ripple，不添加自定义扩散/缩放动画。
+- **App 新版本通知 + 下载界面**：守护服务后台每 6 小时检查更新，发现新版本发高优先级通知；点通知打开下载弹窗，点「下载模块 zip」后用系统 `DownloadManager` 下载到 `Download/lanctl-<版本>.zip`，下载完成后由用户在 KernelSU 管理器手动刷入并重启（App 不自动刷模块）。
+- **接口安全加固**：`repo_update.cgi` 拒绝内网/明文/非常规端口更新源，响应上限 128KB，限制重定向；CGI 与守护 HTTP 响应增加 `Permissions-Policy`、`Cross-Origin-Resource-Policy`、`Content-Security-Policy` 等安全头；自定义源地址统一校验；`update.json` 与 `zipUrl` 链接均做 HTTPS 校验。
+- **版本与产物**：主模块/守护 APK 统一 **v2.8.0 / versionCode 25**；守护 APK 使用同一固定 keystore 签名，可直接覆盖旧版；模块 zip 内置 v2.8.0 APK，刷入重启后自动 `pm install -r` 覆盖升级；下载的模块 zip 需用户手动到 KernelSU 刷入。
+- **保留 v2.7.0 与 v2.6.0 全部功能**：KernelSU 仓库更新检测、自动救砖、自动保护、浏览器 SSE 危险订阅、紧急通信优先、论坛、节日日历、跨年彩蛋、性能释放不改温控、温控接口永久禁用仅预留、真实全量应用列表与图标搜索。
+
 ## v2.7.0
 
 - 内置公开模块仓库更新地址：`module.prop` 新增 `updateJson` / `updateMirror`，KernelSU 管理器可直接检测并下载新模块 zip。
