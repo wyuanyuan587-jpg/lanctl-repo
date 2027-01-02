@@ -1,14 +1,14 @@
 {
-  "version": "v2.9.0",
-  "versionCode": 26,
-  "zipUrl": "https://github.com/wyuanyuan587-jpg/lanctl-repo/releases/download/v2.9.0/lanctl-v2.9.0.zip",
-  "guardUrl": "https://github.com/wyuanyuan587-jpg/lanctl-repo/releases/download/v2.9.0/lanctl-guard-v2.9.0.apk",
-  "guardVersion": "v2.9.0",
-  "guardVersionCode": 26,
-  "zipSha256": "213e3b9473ddc18664b658fa8383492117b7a1f7600b6427e79f23fa39ba9371",
-  "guardSha256": "c7b82a39aeee24bf0dd8e2ca87a8c37c46b34c65a994b02c5ba64ab9c5164291",
+  "version": "v3.0.0",
+  "versionCode": 27,
+  "zipUrl": "https://github.com/wyuanyuan587-jpg/lanctl-repo/releases/download/v3.0.0/lanctl-v3.0.0.zip",
+  "guardUrl": "https://github.com/wyuanyuan587-jpg/lanctl-repo/releases/download/v3.0.0/lanctl-guard-v3.0.0.apk",
+  "guardVersion": "v3.0.0",
+  "guardVersionCode": 27,
+  "zipSha256": "c65aa9d8dc82d156ae983fce07e06674e49797940d6e8ff831494b6499798c61",
+  "guardSha256": "a39a76b447acbe59f2d35d6f14ac393670ddd9b7be7529ec5428db70a3c4bb51",
   "changelog": "https://raw.githubusercontent.com/wyuanyuan587-jpg/lanctl-repo/main/CHANGELOG.md",
   "website": "https://github.com/wyuanyuan587-jpg/lanctl-repo",
   "sigAlg": "ecdsa-p256-sha256",
-  "signature": "mLr3HtKWm6qL34F/reslP1XMfO4CGnyVqtWqo0JnirgOeywg7vJ074D0XdJMMCGDfqO8HCg8affg1sz32EaRiQ=="
+  "signature": "7O383NQM9ry67sPs9LytM8j4iCnnv+0bi63m43BXdh9BseSYhowN5q6XOm30ElEdZryso32bN4wqhRRGqDQAeg=="
 }
