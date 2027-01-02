@@ -1,5 +1,14 @@
 # LANCTL 更新日志
 
+## v3.0.0
+
+- **每个节日独立倒计时**：节日日历扩展为 2027 官方放假安排 + 2028–2029 预排共 22 个节日；每个节日返回 `targetMs / year / newyear / estimated / status / countdownMs / endsInMs / targetCountdownMs`；修复 2028 元旦 `targetMs=0` 与写死 2027 的问题。网页节日卡片新增「节日倒计时列表」，逐个显示未结束节日的实时倒计时；2028 起标注“预排”，实际以国务院公布为准。
+- **节日结束自动切到下一个节日**：`current/next` 实时计算；网页主题、祝福语、灯笼/福字装饰窗口按当前元旦自己的 `startMs/targetMs/endMs` 动态开关；跨年后的大倒计时自动显示下一个节日。
+- **低风险优化**：控制端省电（离开页面/关闭自动刷新停止轮询与截屏、状态轮询失败指数退避 5s→30s）、连接（连接池复用、6s 连接超时、读超时）、安全（Android Keystore AES-256-GCM 加密保存 Token、`X-Token` 请求头、禁止明文流量、`allowBackup=false`、TOFU 证书 SHA-256 指纹固定与变更警告）；模块 CGI 鉴权先比较令牌长度。
+- **独立「LANCTL 控制端」App（Material Design 3）**：包名 `com.lanctl.control`，版本 v3.0.0 / versionCode 27，作为 Release 附件 `lanctl-control-v3.0.0.apk` 提供（不内置进模块 zip）。官方 Material 3 组件 + DynamicColors，无自定义扩散/缩放动画；支持连接设置与证书指纹确认、手机状态/充电/电池健康/节日日历、响铃/震动/手电筒/弹窗/通知/剪贴板、远程桌面截屏 + 点击/滑动/返回/主页/最近任务/输入文字、自动刷新（离开页面暂停）。
+- **远控连接说明**：HTTPS 直连（不经云端中继）；同一 Wi-Fi 填手机局域网 IP:8080；外网需公网 IP/端口映射或 VPN/Tailscale 等虚拟局域网；Host 白名单要求 IP 字面量或 `.local` 主机名。
+- **版本与产物**：主模块 / 守护 APK **v3.0.0 / versionCode 27**，沿用固定 APK 签名与 ECDSA P-256 更新验签；模块 zip 内置 v3.0.0 守护 APK；保留 v2.9.0 全部功能（充电速度/电池健康、全链路更新验签、自动救砖、SSE 危险订阅、论坛、性能释放不改温控、温控接口永久禁用仅预留等）。
+
 ## v2.9.0
 
 - **充电速度与电池健康详细信息（守护 App + 网页）**：新增「是否正在充电」「当前充电电流（充电为正/放电为负，mA）」「充电速度 W（实时电流 × 电压）」「充电类型」「电压」「温度」「健康度」「循环次数」「满电/设计容量」「电池材料」。守护 App 新增 Material 3 电池卡片并每 3 秒刷新；网页设置页电池卡片同步增强；`battery.cgi` 统一输出充电字段，`status.cgi` 增加 `charging_active` / `charge_current` / `charge_power_w` / `charge_speed_w`。
